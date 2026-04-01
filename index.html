@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriFuture East Africa | Modern Agritech Solutions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest-green': '#2D5A27',
+            'earth-tan': '#D2B48C',
+            'earth-brown': '#8B4513',
+            'cream': '#FFFAF0',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style id="app-style">
+    body {
+      font-family: 'Montserrat', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .hero-section {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.pixabay.com/photo/2016/11/14/04/36/farm-1822518_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 80vh;
+    }
+
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-image {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    /* Mobile App UI Styles */
+    .mobile-container {
+      max-width: 375px;
+      height: 812px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    
+    .mobile-bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background-color: white;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      transition: background-color 0.3s;
+    }
+    
+    .nav-item:hover, .nav-item.active {
+      background-color: rgba(45, 90, 39, 0.1);
+    }
+    
+    .mobile-carousel {
+      scroll-snap-type: x mandatory;
+      overflow-x: scroll;
+      scroll-behavior: smooth;
+    }
+    
+    .carousel-item {
+      scroll-snap-align: start;
+      min-width: 100%;
+    }
+    
+    /* Floating notification */
+    .notification {
+      position: absolute;
+      right: 15px;
+      top: -5px;
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* Language toggle styling */
+    .lang-toggle {
+      display: flex;
+      border: 1px solid white;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+    
+    .lang-btn {
+      padding: 5px 10px;
+      transition: background-color 0.3s, color 0.3s;
+      font-size: 14px;
+    }
+    
+    .lang-btn.active {
+      background-color: white;
+      color: #2D5A27;
+    }
+
+    /* Offline mode banner */
+    .offline-banner {
+      background-color: #FFA500;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-section {
+        height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Desktop View -->
+  <div class="desktop-view">
+    <!-- Navigation -->
+    <nav class="bg-forest-green text-white px-6 py-4">
+      <div class="container mx-auto flex justify-between items-center">
+        <a href="javascript:void(0)" class="text-2xl font-bold">AgriFuture</a>
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="sw">SW</button>
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="javascript:void(0)" class="hover:text-earth-tan transition-colors">Home</a>
+          <a href="javascript:void(0)" class="hover:text-earth-tan transition-colors">Consultations</a>
+          <a href="javascript:void(0)" class="hover:text-earth-tan transition-colors">Shop</a>
+          <a href="javascript:void(0)" class="hover:text-earth-tan transition-colors">Market Insights</a>
+          <a href="javascript:void(0)" class="hover:text-earth-tan transition-colors">Contact</a>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="javascript:void(0)" class="hover:text-earth-tan"><i class="fas fa-user"></i></a>
+          <a href="javascript:void(0)" class="hover:text-earth-tan"><i class="fas fa-shopping-cart"></i></a>
+          <button class="md:hidden" id="mobile-menu-button">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden w-full">
+        <div class="flex flex-col space-y-3 pt-4 pb-3">
+          <a href="javascript:void(0)" class="block px-4 py-2 hover:bg-forest-green-700">Home</a>
+          <a href="javascript:void(0)" class="block px-4 py-2 hover:bg-forest-green-700">Consultations</a>
+          <a href="javascript:void(0)" class="block px-4 py-2 hover:bg-forest-green-700">Shop</a>
+          <a href="javascript:void(0)" class="block px-4 py-2 hover:bg-forest-green-700">Market Insights</a>
+          <a href="javascript:void(0)" class="block px-4 py-2 hover:bg-forest-green-700">Contact</a>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <div class="hero-section flex items-center justify-center">
+      <div class="text-center text-white px-4">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 animate__animated animate__fadeInUp">Grow Your Farm With Technology</h1>
+        <p class="text-xl md:text-2xl mb-8 animate__animated animate__fadeInUp animate__delay-1s">East Africa's Premier Agritech Consultancy & Supply Platform</p>
+        <div class="flex justify-center space-x-4 animate__animated animate__fadeInUp animate__delay-2s">
+          <a href="javascript:void(0)" class="bg-forest-green hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-full transition-all">
+            Start Consultation
+          </a>
+          <a href="javascript:void(0)" class="bg-white hover:bg-opacity-90 text-forest-green font-bold py-3 px-6 rounded-full transition-all">
+            Shop Equipment
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Services Section -->
+    <div class="bg-cream py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-forest-green mb-12">Our Services</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Consultation Service Card -->
+          <div class="bg-white rounded-lg overflow-hidden shadow-lg service-card">
+            <img src="https://cdn.pixabay.com/photo/2017/07/31/11/44/laptop-2557576_1280.jpg" alt="Professional Consultation" class="w-full feature-image">
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="p-3 rounded-full bg-forest-green bg-opacity-20 mr-4">
+                  <i class="fas fa-comment-dots text-forest-green text-xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Professional Consultation</h3>
+              </div>
+              <p class="text-gray-600 mb-6">Connect with agricultural experts for personalized advice on crop selection, pest management, and farm optimization.</p>
+              <div class="flex items-center justify-between">
+                <a href="javascript:void(0)" class="bg-forest-green hover:bg-opacity-90 text-white py-2 px-4 rounded-lg transition-colors flex items-center">
+                  Book Now <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <div class="flex items-center">
+                  <img src="https://cdn.pixabay.com/photo/2022/01/11/11/36/m-pesa-6930843_1280.png" alt="M-Pesa" class="h-8">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Shop Equipment Card -->
+          <div class="bg-white rounded-lg overflow-hidden shadow-lg service-card">
+            <img src="https://cdn.pixabay.com/photo/2018/03/21/13/31/irrigation-3246121_1280.jpg" alt="Farm Equipment" class="w-full feature-image">
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="p-3 rounded-full bg-forest-green bg-opacity-20 mr-4">
+                  <i class="fas fa-store text-forest-green text-xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Shop Farm Equipment</h3>
+              </div>
+              <p class="text-gray-600 mb-6">Browse our collection of solar pumps, soil testers, and other modern farming equipment designed for East African conditions.</p>
+              <div class="flex items-center justify-between">
+                <a href="javascript:void(0)" class="bg-forest-green hover:bg-opacity-90 text-white py-2 px-4 rounded-lg transition-colors flex items-center">
+                  Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <div class="flex items-center">
+                  <img src="https://cdn.pixabay.com/photo/2022/01/11/11/36/m-pesa-6930843_1280.png" alt="M-Pesa" class="h-8">
+                  <i class="fas fa-lock ml-2 text-forest-green"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Market Insights Card -->
+          <div class="bg-white rounded-lg overflow-hidden shadow-lg service-card">
+            <img src="https://cdn.pixabay.com/photo/2020/03/19/21/25/finance-4948761_1280.jpg" alt="Market Insights" class="w-full feature-image">
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <div class="p-3 rounded-full bg-forest-green bg-opacity-20 mr-4">
+                  <i class="fas fa-chart-line text-forest-green text-xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Market Insights</h3>
+              </div>
+              <p class="text-gray-600 mb-6">Access real-time market data, crop price trends, and expert forecasts to make informed decisions for your farm business.</p>
+              <div class="flex items-center justify-between">
+                <a href="javascript:void(0)" class="bg-forest-green hover:bg-opacity-90 text-white py-2 px-4 rounded-lg transition-colors flex items-center">
+                  View Reports <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <div class="flex items-center">
+                  <span class="text-sm text-forest-green font-medium">Premium Feature</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Features Section -->
+    <div class="bg-forest-green text-white py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Why Choose AgriFuture</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="text-center p-4">
+            <div class="bg-white bg-opacity-10 p-4 rounded-full inline-block mb-4">
+              <i class="fas fa-globe text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Local Expertise</h3>
+            <p class="opacity-80">Tailored solutions for East African farming conditions and markets</p>
+          </div>
+          
+          <div class="text-center p-4">
+            <div class="bg-white bg-opacity-10 p-4 rounded-full inline-block mb-4">
+              <i class="fas fa-mobile-alt text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Mobile First</h3>
+            <p class="opacity-80">Accessible even in areas with limited connectivity</p>
+          </div>
+          
+          <div class="text-center p-4">
+            <div class="bg-white bg-opacity-10 p-4 rounded-full inline-block mb-4">
+              <i class="fas fa-credit-card text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">M-Pesa Integration</h3>
+            <p class="opacity-80">Simple, secure payments with East Africa's trusted payment system</p>
+          </div>
+          
+          <div class="text-center p-4">
+            <div class="bg-white bg-opacity-10 p-4 rounded-full inline-block mb-4">
+              <i class="fas fa-language text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Multilingual Support</h3>
+            <p class="opacity-80">Content available in both English and Swahili</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Testimonials -->
+    <div class="bg-cream py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-forest-green mb-12">What Our Clients Say</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center mb-4">
+              <div class="text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="ml-2 text-gray-600">5.0</span>
+            </div>
+            <p class="text-gray-600 italic mb-6">"The soil testing kit I purchased helped me understand exactly what my crops needed. The expert consultation that followed saved me from making costly mistakes. My yields have increased by 30%!"</p>
+            <div class="flex items-center">
+              <div class="bg-earth-tan rounded-full h-12 w-12 flex items-center justify-center mr-3">
+                <span class="text-white text-lg font-bold">JN</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">John Ndegwa</h4>
+                <p class="text-sm text-gray-500">Vegetable Farmer, Nakuru</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center mb-4">
+              <div class="text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="ml-2 text-gray-600">4.5</span>
+            </div>
+            <p class="text-gray-600 italic mb-6">"The solar pump system was easy to install and has drastically reduced my irrigation costs. The mobile app makes it easy to track my inventory and plan for the season ahead."</p>
+            <div class="flex items-center">
+              <div class="bg-earth-tan rounded-full h-12 w-12 flex items-center justify-center mr-3">
+                <span class="text-white text-lg font-bold">AA</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">Aisha Ahmed</h4>
+                <p class="text-sm text-gray-500">Fruit Grower, Tanzania</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center mb-4">
+              <div class="text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="ml-2 text-gray-600">5.0</span>
+            </div>
+            <p class="text-gray-600 italic mb-6">"The Market Insights subscription has transformed how I plan my planting schedule. Having data on projected prices helps me target harvest times for maximum profit."</p>
+            <div class="flex items-center">
+              <div class="bg-earth-tan rounded-full h-12 w-12 flex items-center justify-center mr-3">
+                <span class="text-white text-lg font-bold">DM</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">David Mugambi</h4>
+                <p class="text-sm text-gray-500">Coffee Producer, Kenya</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="bg-forest-green py-16 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-6">Ready to Transform Your Farm?</h2>
+        <p class="text-xl opacity-90 mb-8 max-w-2xl mx-auto">Join thousands of East African farmers who are leveraging technology to increase yields, reduce costs, and access new markets.</p>
+        <div class="flex justify-center space-x-4 flex-wrap">
+          <a href="javascript:void(0)" class="bg-white text-forest-green font-bold py-3 px-6 rounded-full transition-all mb-2 md:mb-0 hover:bg-opacity-90">
+            Create Free Account
+          </a>
+          <a href="javascript:void(0)" class="border-2 border-white hover:bg-white hover:text-forest-green text-white font-bold py-3 px-6 rounded-full transition-all">
+            Schedule Demo
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-2xl font-bold mb-4">AgriFuture</h3>
+            <p class="text-gray-300 mb-4">Transforming East African agriculture through technology and expert consulting.</p>
+            <div class="flex space-x-4">
+              <a href="javascript:void(0)" class="text-gray-300 hover:text-white"><i class="fab fa-facebook"></i></a>
+              <a href="javascript:void(0)" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+              <a href="javascript:void(0)" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+              <a href="javascript:void(0)" class="text-gray-300 hover:text-white"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="text-xl font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white">About Us</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white">Our Services</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white">Shop Equipment</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white">Market Reports</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white">Contact Us</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="text-xl font-semibold mb-4">Contact</h4>
+            <ul class="space-y-2">
+              <li class="flex items-center"><i class="fas fa-map-marker-alt w-6"></i> Nairobi, Kenya</li>
+              <li class="flex items-center"><i class="fas fa-phone w-6"></i> +254 712 345 678</li>
+              <li class="flex items-center"><i class="fas fa-envelope w-6"></i> info@agrifuture.co.ke</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="text-xl font-semibold mb-4">Subscribe</h4>
+            <p class="text-gray-300 mb-4">Stay updated with our latest products and farming tips.</p>
+            <form class="flex">
+              <input type="email" placeholder="Your email" class="p-2 rounded-l-lg w-full text-gray-800 focus:outline-none" required>
+              <button type="submit" class="bg-forest-green text-white rounded-r-lg px-4">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-300">&copy; 2025 AgriFuture. All rights reserved.</p>
+          <div class="mt-4 md:mt-0">
+            <img src="https://cdn.pixabay.com/photo/2022/01/11/11/36/m-pesa-6930843_1280.png" alt="M-Pesa" class="h-6 inline">
+            <span class="mx-2">|</span>
+            <i class="fas fa-lock text-green-400"></i> <span class="text-green-400">Secure Payments</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- Mobile App UI Demo -->
+  <div class="py-16 bg-gray-100">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-forest-green mb-12">Our Mobile App Experience</h2>
+      
+      <div class="flex justify-center">
+        <div class="mobile-container bg-white">
+          <!-- Offline Banner -->
+          <div class="offline-banner">
+            <i class="fas fa-wifi-slash mr-2"></i> You are currently in offline mode
+          </div>
+          
+          <!-- Status Bar -->
+          <div class="bg-gray-800 text-white py-1 px-4 flex justify-between items-center text-xs">
+            <span>9:41 AM</span>
+            <div>
+              <i class="fas fa-signal"></i>
+              <i class="fas fa-wifi ml-1"></i>
+              <i class="fas fa-battery-full ml-1"></i>
+            </div>
+          </div>
+          
+          <!-- App Header -->
+          <div class="p-4 bg-forest-green text-white flex justify-between items-center">
+            <div>
+              <p class="text-xs opacity-80">Good morning</p>
+              <h2 class="text-xl font-bold">John Ndegwa</h2>
+            </div>
+            <div class="flex items-center">
+              <a href="javascript:void(0)" class="p-2 relative">
+                <i class="far fa-bell text-xl"></i>
+                <span class="notification">3</span>
+              </a>
+              <a href="javascript:void(0)" class="p-2">
+                <i class="far fa-user-circle text-xl"></i>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Dashboard Content -->
+          <div class="px-4 py-4 overflow-y-auto h-[calc(100%-140px)]">
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+              <h3 class="font-semibold text-gray-700 mb-3">Chat with an Expert</h3>
+              <p class="text-gray-600 text-sm mb-3">Get immediate advice for your farming questions</p>
+              <a href="javascript:void(0)" class="bg-forest-green text-white py-2 px-4 rounded-lg text-sm inline-block">
+                Start Chat
+              </a>
+            </div>
+            
+            <!-- Featured Supplies -->
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-gray-700">Featured Supplies</h3>
+                <a href="javascript:void(0)" class="text-forest-green text-sm">View All</a>
+              </div>
+              
+              <div class="mobile-carousel flex overflow-x-auto pb-4">
+                <div class="carousel-item pr-3">
+                  <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/03/15/58/solar-panel-1795351_1280.jpg" alt="Solar Pump" class="h-32 w-full object-cover">
+                    <div class="p-3">
+                      <h4 class="font-medium text-sm">Solar Water Pump</h4>
+                      <p class="text-forest-green font-bold mt-1">KSh 12,500</p>
+                      <div class="flex justify-between items-center mt-2">
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        <button class="bg-forest-green text-white p-2 rounded-full">
+                          <i class="fas fa-plus text-xs"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="carousel-item pr-3">
+                  <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://cdn.pixabay.com/photo/2013/04/24/12/14/soil-analysis-106799_1280.jpg" alt="Soil Tester" class="h-32 w-full object-cover">
+                    <div class="p-3">
+                      <h4 class="font-medium text-sm">Digital Soil Tester</h4>
+                      <p class="text-forest-green font-bold mt-1">KSh 8,200</p>
+                      <div class="flex justify-between items-center mt-2">
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        <button class="bg-forest-green text-white p-2 rounded-full">
+                          <i class="fas fa-plus text-xs"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="carousel-item">
+                  <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://cdn.pixabay.com/photo/2018/03/21/13/31/irrigation-3246121_1280.jpg" alt="Irrigation Kit" class="h-32 w-full object-cover">
+                    <div class="p-3">
+                      <h4 class="font-medium text-sm">Drip Irrigation Kit</h4>
+                      <p class="text-forest-green font-bold mt-1">KSh 5,800</p>
+                      <div class="flex justify-between items-center mt-2">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Low Stock</span>
+                        <button class="bg-forest-green text-white p-2 rounded-full">
+                          <i class="fas fa-plus text-xs"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Supplies Tracking Map -->
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-gray-700">Order Tracking</h3>
+                <a href="javascript:void(0)" class="text-forest-green text-sm">Details</a>
+              </div>
+              
+              <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-gray-200 h-40 relative">
+                  <img src="https://cdn.pixabay.com/photo/2020/02/03/00/12/map-4814124_1280.jpg" alt="Tracking Map" class="w-full h-full object-cover">
+                  <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+                    <div class="bg-white p-2 rounded-lg shadow-md">
+                      <p class="text-sm font-medium">Your order is on the way</p>
+                      <p class="text-xs text-gray-500">Estimated delivery: 2 days</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-3">
+                  <div class="flex justify-between text-sm">
+                    <p class="font-medium">Order #KE48721</p>
+                    <p class="text-forest-green">In Transit</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Recent Consultations -->
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-gray-700">Recent Consultations</h3>
+                <a href="javascript:void(0)" class="text-forest-green text-sm">All</a>
+              </div>
+              
+              <div class="bg-white rounded-xl shadow-md p-3">
+                <div class="border-b border-gray-100 pb-3 mb-3">
+                  <div class="flex items-center">
+                    <div class="bg-forest-green bg-opacity-20 p-2 rounded-full mr-3">
+                      <i class="fas fa-user text-forest-green"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Dr. Sarah Kimani</h4>
+                      <p class="text-xs text-gray-500">Crop Disease Specialist</p>
+                    </div>
+                    <div class="ml-auto text-right">
+                      <p class="text-xs text-gray-500">Yesterday</p>
+                      <p class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded mt-1 inline-block">Completed</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <div class="flex items-center">
+                    <div class="bg-forest-green bg-opacity-20 p-2 rounded-full mr-3">
+                      <i class="fas fa-user text-forest-green"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-sm">Mr. Thomas Ochieng</h4>
+                      <p class="text-xs text-gray-500">Irrigation Expert</p>
+                    </div>
+                    <div class="ml-auto text-right">
+                      <p class="text-xs text-gray-500">May 10, 2025</p>
+                      <p class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded mt-1 inline-block">Completed</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Bottom Navigation -->
+          <div class="mobile-bottom-nav flex justify-around">
+            <a href="javascript:void(0)" class="nav-item active">
+              <i class="fas fa-home"></i>
+              <span class="text-xs mt-1">Home</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item">
+              <i class="fas fa-shopping-bag"></i>
+              <span class="text-xs mt-1">Orders</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item">
+              <i class="fas fa-comment-alt"></i>
+              <span class="text-xs mt-1">Consult</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item">
+              <i class="fas fa-book"></i>
+              <span class="text-xs mt-1">Knowledge</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="app-script">
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+    
+    // Language toggle
+    document.querySelectorAll('.lang-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        this.classList.add('active');
+        
+        const language = this.getAttribute('data-lang');
+        // In a real implementation, this would trigger language change
+        console.log('Language switched to:', language);
+      });
+    });
+    
+    // Simulate connectivity check for mobile app demo
+    function checkConnectivity() {
+      // For demo purposes, we'll randomly show offline mode
+      const isOffline = Math.random() < 0.2; // 20% chance of being "offline"
+      const offlineBanner = document.querySelector('.offline-banner');
+      
+      if (isOffline) {
+        offlineBanner.style.display = 'block';
+      } else {
+        offlineBanner.style.display = 'none';
+      }
+    }
+    
+    // Run connection check every 10 seconds for demo
+    setInterval(checkConnectivity, 10000);
+    
+    // Initial check
+    window.addEventListener('load', checkConnectivity);
+    
+    // Fake API endpoints (to be replaced with real ones)
+    const apiEndpoints = {
+      getProfile: '/api/user/profile',
+      getConsultations: '/api/consultations',
+      getProducts: '/api/products/featured',
+      getOrderTracking: '/api/orders/tracking',
+      getMarketInsights: '/api/market/insights'
+    };
+    
+    // This function would fetch data from API in production
+    async function fetchData(endpoint) {
+      // For prototype only - will be replaced with actual API calls
+      return {
+        status: "success",
+        message: "This is a prototype. Continue building to see the full version.",
+        data: {}
+      };
+    }
+    
+    // Initialize carousel for mobile product showcase
+    const carousel = document.querySelector('.mobile-carousel');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    carousel.addEventListener('mousedown', (e) => {
+      isDown = true;
+      startX = e.pageX - carousel.offsetLeft;
+      scrollLeft = carousel.scrollLeft;
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      isDown = false;
+    });
+
+    carousel.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+
+    carousel.addEventListener('mousemove', (e) => {
+      if(!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - carousel.offsetLeft;
+      const walk = (x - startX) * 2;
+      carousel.scrollLeft = scrollLeft - walk;
+    });
+  </script>
+</body>
+</html>
